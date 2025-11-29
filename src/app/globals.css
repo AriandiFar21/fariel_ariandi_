@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === Custom CSS Kamu Dimulai Di Sini === */
+
+body {
+    background-color: #F8F8F8;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+:root {
+    --color-primary-blue: #667EEA;
+    --color-secondary-purple: #8B5CF6;
+    --color-accent-light-blue: #4299E1;
+    --color-text-dark: #1F2937;
+    --color-text-medium: #4B5563;
+    --color-white: #FFFFFF;
+}
+
+/* Utility Classes Custom */
+.text-primary-blue { color: var(--color-primary-blue); }
+.bg-primary-blue { background-color: var(--color-primary-blue); }
+.border-primary-blue { border-color: var(--color-primary-blue); }
+.text-secondary-purple { color: var(--color-secondary-purple); }
+.bg-secondary-purple { background-color: var(--color-secondary-purple); }
+.text-accent-light-blue { color: var(--color-accent-light-blue); }
+.bg-accent-light-blue { background-color: var(--color-accent-light-blue); }
+
+/* Circle Background */
+.circle-bg {
+    background-color: var(--color-primary-blue);
+    width: 600px;
+    height: 300px;
+    border-top-left-radius: 500px;
+    border-top-right-radius: 500px;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.7;
+    filter: blur(80px);
+    position: absolute;
+    z-index: 0;
+}
+
+/* Timeline Styles */
+.timeline-line {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background-color: #E2E8F0;
+    transform: translateX(-50%);
+}
+
+@media (max-width: 767px) {
+    .timeline-line {
+        left: 1rem;
+        transform: none;
+        display: block;
+    }
+    .timeline-item-right, .timeline-item-left {
+        text-align: left !important;
+    }
+    /* Sembunyikan dot di mobile */
+    .timeline-item-left + .z-20, .timeline-item-right + .z-20 {
+        display: none !important;
+    }
+}
+
+/* Button & Nav Hover Styles */
+.nav-item-hover:hover {
+    color: var(--color-secondary-purple);
+}
+
+.btn-primary {
+    background-color: var(--color-primary-blue);
+    color: var(--color-white);
+    border-radius: 9999px;
+    padding: 0.75rem 2.5rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    border: 2px solid var(--color-primary-blue);
+    position: relative;
+    overflow: hidden;
+    display: inline-block; /* Tambahan agar rapi */
+}
+
+.btn-primary:hover {
+    background-color: var(--color-secondary-purple);
+    border-color: var(--color-secondary-purple);
+}
+
+.btn-secondary {
+    background-color: var(--color-white);
+    color: var(--color-primary-blue);
+    border: 2px solid var(--color-primary-blue);
+    border-radius: 9999px;
+    padding: 0.75rem 2.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary-blue);
+    color: var(--color-white);
+}
